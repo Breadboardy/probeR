@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# probeR runtime state
+.probeR/
+
+# firmware build artifacts
+firmware/**/build/
+*.bin
+
+# OS junk
+.DS_Store

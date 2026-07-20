@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>probeR — probe any board over USB</title>
+<meta name="description" content="probeR is a terminal app that probes circuit boards over USB: it maps pin connections, finds shorts, scans I2C buses, and salvages firmware — all from your terminal.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">probe<span>R</span></a>
+    <nav class="links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#commands">Commands</a>
+      <a href="#install">Install</a>
+      <a class="btn-sm" href="https://github.com" target="_blank" rel="noopener">GitHub &#8599;</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-inner">
+        <span class="eyebrow">Open-source hardware diagnostics</span>
+        <h1>Probe any board.<br>Right from your terminal.</h1>
+        <p class="lede">
+          probeR turns a low-cost ESP32 into a precision wiring detective — mapping
+          every connection, catching shorts before they cost you a board, scanning
+          I&#8202;²&#8202;C buses, and salvaging firmware. Fast, scriptable, and beautifully simple.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="#install">Get started</a>
+          <a class="btn ghost" href="#features">Explore features</a>
+        </div>
+        <p class="trust">No oscilloscope. No guesswork. Just <code>probeR&nbsp;scan</code>.</p>
+      </div>
+
+      <div class="window">
+        <div class="wbar"><span></span><span></span><span></span><em>probeR — scan</em></div>
+        <pre class="wbody"><span class="p">$</span> probeR scan
+<span class="mut">  connected to probeR firmware on /dev/ttyUSB0</span>
+
+  <span class="hd">CONNECTIONS</span>
+  GPIO13 <span class="ok">&#9679;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9679;</span> GPIO14
+  GPIO26 <span class="ok">&#9679;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9679;</span> GPIO27
+  GPIO27 <span class="ok">&#9679;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9679;</span> GPIO32
+
+  <span class="warn">GROUNDED  (tied to GND)</span>
+    GPIO33 &rarr; GND
+
+  <span class="hd">SCAN STATS</span>
+    pins           7   <span class="mut">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>
+    nets           2   <span class="mut">&#9608;&#9608;</span>
+    connections    4   <span class="mut">&#9608;&#9608;&#9608;&#9608;</span>
+    scan time     31 ms
+    busiest pin   GPIO27</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="logos">
+    <div class="wrap">
+      <p>Built for makers, robot builders, and hardware teams</p>
+      <div class="logorow">
+        <span>ESP32</span><span>Arduino</span><span>I&#8202;²&#8202;C</span><span>Graphviz</span><span>Python</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <div class="wrap">
+      <span class="kicker">Features</span>
+      <h2 class="stitle">Everything a bench multimeter wishes it could do</h2>
+      <p class="ssub">One tool for continuity, fault-finding, bus discovery and firmware recovery.</p>
+
+      <div class="grid">
+        <article class="card">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h6m4 0h6M9 8v8m6-8v8"/></svg></div>
+          <h3>Connection mapping</h3>
+          <p>Discovers every electrical net on the board — “D4 is wired to D5” — and prints it as a clean list.</p>
+        </article>
+        <article class="card">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></div>
+          <h3>Shorts &amp; opens</h3>
+          <p>Diff a scan against a known-good reference to instantly flag new shorts or broken connections.</p>
+        </article>
+        <article class="card">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l2 6 4-14 2 8h6"/></svg></div>
+          <h3>Live monitor</h3>
+          <p>Re-scans several times a second with a live stat view as you wiggle wires and probe points.</p>
+        </article>
+        <article class="card">
+          <div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div>
+          <h3>GPIO reveal</h3>
+          <p>Reads the real logic level of every pin — HIGH or low — with an animated meter.</p>
+        </article>
+        <article class="card">
+          <div class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg></div>
+          <h3>I&#8202;²&#8202;C bus scanner</h3>
+          <p>Finds chips on an I&#8202;²&#8202;C bus by address and names common sensors and displays.</p>
+        </article>
+        <article class="card">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h13l3 3v11H4z"/><path d="M8 5v5h8V5M8 19v-5h8v5"/></svg></div>
+          <h3>Firmware salvage</h3>
+          <p>Reads the compiled firmware binary off the flash and peeks inside for readable strings.</p>
+        </article>
+        <article class="card">
+          <div class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M8 7 16 7M7 8l4 8m6-8-4 8"/></svg></div>
+          <h3>Diagram export</h3>
+          <p>Exports the connection map to a Graphviz diagram or CSV you can open and share.</p>
+        </article>
+        <article class="card">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v6m0 0-2.5-2.5M12 9l2.5-2.5"/><path d="M5 13a7 7 0 1 0 14 0"/></svg></div>
+          <h3>Watch &amp; alert</h3>
+          <p>Beeps and highlights the instant a short appears — perfect for catching intermittent faults.</p>
+        </article>
+        <article class="card">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10m5 10V4m5 16v-7m5 7V8"/></svg></div>
+          <h3>Stats &amp; history</h3>
+          <p>Every scan is timed and logged, with all-time totals and trend sparklines.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="section alt">
+    <div class="wrap">
+      <span class="kicker">How it works</span>
+      <h2 class="stitle">USB can’t feel your board. probeR can.</h2>
+      <p class="ssub">A USB port only has four wires. So probeR uses an ESP32 as its hands.</p>
+
+      <div class="steps">
+        <div class="step">
+          <span class="num">01</span>
+          <h3>The ESP32 is the hands</h3>
+          <p>Its GPIO pins touch your board’s test points, driving one pin and sensing which others respond.</p>
+        </div>
+        <div class="step">
+          <span class="num">02</span>
+          <h3>probeR is the brain</h3>
+          <p>The terminal app talks to the ESP32 over USB serial, runs the scan, and works out the netlist.</p>
+        </div>
+        <div class="step">
+          <span class="num">03</span>
+          <h3>You get answers</h3>
+          <p>Connections, shorts, bus devices and stats — printed in your terminal in seconds.</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Safety first.</strong> Probe unpowered boards only, share a common ground, and never put more than 3.3&nbsp;V on a pin.
+      </div>
+    </div>
+  </section>
+
+  <section id="commands" class="section">
+    <div class="wrap">
+      <span class="kicker">Commands</span>
+      <h2 class="stitle">One command each</h2>
+      <p class="ssub">Run them directly, or launch <code>probeR</code> with no arguments for the interactive terminal.</p>
+
+      <div class="cmds">
+        <div class="cmd"><code>probeR scan</code><span>Map connections + stats, once.</span></div>
+        <div class="cmd"><code>probeR monitor</code><span>List boards, pick one, live view.</span></div>
+        <div class="cmd"><code>probeR pins</code><span>Reveal each pin’s live logic level.</span></div>
+        <div class="cmd"><code>probeR i2c</code><span>Scan the I&#8202;²&#8202;C bus for chips.</span></div>
+        <div class="cmd"><code>probeR watch</code><span>Alert the moment a short appears.</span></div>
+        <div class="cmd"><code>probeR compare ref.json</code><span>Diff vs a known-good board.</span></div>
+        <div class="cmd"><code>probeR dump</code><span>Salvage the firmware binary.</span></div>
+        <div class="cmd"><code>probeR flash</code><span>Compile + upload the firmware.</span></div>
+        <div class="cmd"><code>probeR stats</code><span>All-time history &amp; trends.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="section alt">
+    <div class="wrap narrow">
+      <span class="kicker center">Install</span>
+      <h2 class="stitle">Up and running in seconds</h2>
+      <p class="ssub">Pure Python on the PC side. No heavy dependencies — the installer even works offline.</p>
+
+      <pre class="code"><span class="c"># grab it</span>
+git clone https://github.com/&lt;you&gt;/probeR.git
+cd probeR
+
+<span class="c"># set up the probeR command (uses your system pyserial if present)</span>
+./install.sh
+
+<span class="c"># try it with no hardware</span>
+probeR scan --demo</pre>
+
+      <p class="ssub small">Then flash the ESP32 with <code>probeR flash</code>, wire your pins, and run <code>probeR scan</code>.</p>
+      <a class="btn primary" href="https://github.com" target="_blank" rel="noopener">Get probeR on GitHub</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <a class="brand" href="#top">probe<span>R</span></a>
+    <p>A terminal board prober powered by an ESP32. Built for makers &amp; robot builders.</p>
+    <a href="https://github.com" target="_blank" rel="noopener">View source &#8599;</a>
+  </div>
+</footer>
+
+</body>
+</html>

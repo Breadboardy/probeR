@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: prober-site
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: website
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
